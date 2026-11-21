@@ -1,0 +1,55 @@
+:root {
+  --cream: #fbf6ec;
+  --cream-2: #f6efe0;
+  --ink: #16131a;
+  --ink-soft: #4a4452;
+  --muted: #7a7383;
+
+  --peri: #8fa8f0;
+  --lilac: #f4cff4;
+  --pink: #f9b8de;
+  --yellow: #ffcc1f;
+  --yellow-deep: #e0a800;
+  --sky: #b9dceb;
+  --orange: #ff7a3d;
+  --mint: #9de0d0;
+
+  --radius: 22px;
+  --display: 'Bricolage Grotesque', system-ui, sans-serif;
+  --mono: 'Space Mono', ui-monospace, Consolas, monospace;
+
+  color-scheme: light;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  font-family: var(--display);
+  font-size: 17px;
+  line-height: 1.5;
+  background: var(--cream);
+  color: var(--ink);
+  -webkit-font-smoothing: antialiased;
+}
+
+#root {
+  min-height: 100svh;
+}
+
+::selection {
+  background: var(--yellow);
+  color: var(--ink);
+}
+
+a {
+  color: inherit;
+}
