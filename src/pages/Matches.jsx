@@ -1,8 +1,12 @@
 import { useEffect, useState } from 'react'
 import { supabase } from '../supabaseClient'
 
+const LIMIT_MESSAGE =
+  "You've used all your requests this month. They reset on the 1st. You can still accept and reply to requests you receive."
+
 export default function Matches() {
   const [matches, setMatches] = useState([])
+  const [plan, setPlan] = useState(null)
   const [error, setError] = useState('')
   const [loading, setLoading] = useState(true)
 
@@ -13,15 +17,25 @@ export default function Matches() {
       setLoading(true)
       setError('')
 
-      const { data, error: rpcError } = await supabase.rpc('get_matches')
+      const [matchRes, planRes] = await Promise.all([
+        supabase.rpc('get_matches'),
+        supabase.rpc('get_my_plan'),
+      ])
 
       if (cancelled) return
 
-      if (rpcError) {
-        setError(rpcError.message)
+      if (planRes.error) {
+        setPlan(null)
+        setError(planRes.error.message)
+      } else {
+        setPlan(planRes.data?.[0] ?? null)
+      }
+
+      if (matchRes.error) {
+        setError(matchRes.error.message)
         setMatches([])
       } else {
-        setMatches(data ?? [])
+        setMatches(matchRes.data ?? [])
       }
       setLoading(false)
     }
@@ -36,6 +50,16 @@ export default function Matches() {
     <div className="page">
       <h1>your swap squad 🧩</h1>
       <p className="page-sub">people whose skills fit yours like puzzle pieces.</p>
+
+      {plan && (
+        <p className="usage-line">
+          {plan.requests_used} of {plan.requests_limit} requests used this month
+        </p>
+      )}
+      {plan?.requests_limit != null &&
+        plan.requests_used >= plan.requests_limit && (
+          <p className="limit-note">{LIMIT_MESSAGE}</p>
+        )}
 
       {loading && <p>finding your people…</p>}
       {error && <p className="error">{error}</p>}

@@ -124,7 +124,7 @@ const TESTIMONIALS = [
 const FAQS = [
   [
     'is it actually free?',
-    'yep. you pay in skills, not cash. teach what you know, learn what you don’t.',
+    "free while we're in beta - 5 swap requests a month",
   ],
   [
     'what if i don’t think i have skills?',
@@ -182,6 +182,9 @@ export default function Home({ session }) {
           <p className="hero-sub">
             you’re good at something. someone else is good at what you wanna
             learn. swappd snaps you together like the last puzzle piece. 🧩
+          </p>
+          <p className="hero-beta">
+            free while we're in beta - 5 swap requests a month
           </p>
           <div className="hero-actions">
             <Link className="btn btn-ink btn-lg" to={ctaTo}>
@@ -318,8 +321,8 @@ export default function Home({ session }) {
           <span>avg rating</span>
         </div>
         <div>
-          <strong>$0</strong>
-          <span>forever</span>
+          <strong>5</strong>
+          <span>requests / month</span>
         </div>
       </section>
 

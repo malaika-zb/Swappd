@@ -1,6 +1,9 @@
 import { useCallback, useEffect, useMemo, useState } from 'react'
 import { supabase } from '../supabaseClient'
 
+const LIMIT_MESSAGE =
+  "You've used all your requests this month. They reset on the 1st. You can still accept and reply to requests you receive."
+
 const STATUS_CLASS = {
   pending: 'status-pending',
   countered: 'status-countered',
@@ -33,6 +36,7 @@ export default function Exchanges() {
   const [myRating, setMyRating] = useState(null)
   const [ratingForm, setRatingForm] = useState({ score: '5', comment: '' })
   const [newRequest, setNewRequest] = useState(emptyRequest)
+  const [plan, setPlan] = useState(null)
 
   const selected = useMemo(
     () => exchanges.find((row) => row.id === selectedId) ?? null,
@@ -62,7 +66,7 @@ export default function Exchanges() {
 
     setUserId(user.id)
 
-    const [exchangesRes, listingsRes] = await Promise.all([
+    const [exchangesRes, listingsRes, planRes] = await Promise.all([
       supabase
         .from('exchange_requests')
         .select(
@@ -74,7 +78,15 @@ export default function Exchanges() {
         .select('id, title, user_id, is_active')
         .eq('is_active', true)
         .order('title'),
+      supabase.rpc('get_my_plan'),
     ])
+
+    if (planRes.error) {
+      setPlan(null)
+      setError(planRes.error.message)
+    } else {
+      setPlan(planRes.data?.[0] ?? null)
+    }
 
     if (exchangesRes.error) {
       setError(exchangesRes.error.message)
@@ -340,6 +352,9 @@ export default function Exchanges() {
     await loadExchanges()
   }
 
+  const atLimit =
+    plan?.requests_limit != null && plan.requests_used >= plan.requests_limit
+
   const myListings = listings.filter((listing) => listing.user_id === userId)
   const otherListings = listings.filter((listing) => listing.user_id !== userId)
 
@@ -383,6 +398,12 @@ export default function Exchanges() {
     <div className="page">
       <h1>your swaps 🔁</h1>
       <p className="page-sub">negotiate, chat, swap, rate. repeat.</p>
+
+      {plan && (
+        <p className="usage-line">
+          {plan.requests_used} of {plan.requests_limit} requests used this month
+        </p>
+      )}
 
       {error && <p className="error">{error}</p>}
       {success && <p className="success">{success}</p>}
@@ -608,6 +629,7 @@ export default function Exchanges() {
 
           <section className="section">
             <h2>new swap request 🚀</h2>
+            {atLimit && <p className="limit-note">{LIMIT_MESSAGE}</p>}
             {myListings.length === 0 || otherListings.length === 0 ? (
               <p className="empty">
                 You need at least one of your listings and one listing from
@@ -695,7 +717,7 @@ export default function Exchanges() {
                     required
                   />
                 </label>
-                <button type="submit" disabled={actionLoading}>
+                <button type="submit" disabled={actionLoading || atLimit}>
                   {actionLoading ? 'Creating…' : 'Create request'}
                 </button>
               </form>
