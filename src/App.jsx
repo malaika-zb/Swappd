@@ -18,22 +18,23 @@ import Exchanges from './pages/Exchanges'
 import './App.css'
 
 const NAV = [
-  { to: '/matches', label: 'squad', emoji: '🧩' },
-  { to: '/listings', label: 'listings', emoji: '🛍️' },
-  { to: '/exchanges', label: 'swaps', emoji: '🔁' },
-  { to: '/my-skills', label: 'my skills', emoji: '✍️' },
-  { to: '/profile', label: 'profile', emoji: '😎' },
+  { to: '/', label: 'home' },
+  { to: '/matches', label: 'squad' },
+  { to: '/listings', label: 'listings' },
+  { to: '/exchanges', label: 'swaps' },
+  { to: '/my-skills', label: 'my skills' },
+  { to: '/profile', label: 'profile' },
 ]
 
 function AppShell({ session, onLogout, logoutError, children }) {
   return (
     <div className="app-shell">
       <header className="app-header">
-        <Logo to="/matches" />
+        <Logo to="/" />
         <nav className="app-nav">
           {NAV.map((item) => (
-            <NavLink key={item.to} to={item.to}>
-              <span aria-hidden="true">{item.emoji}</span> {item.label}
+            <NavLink key={item.to} to={item.to} end={item.to === '/'}>
+              {item.label}
             </NavLink>
           ))}
         </nav>

@@ -414,7 +414,20 @@ button:disabled {
   font-size: 1.2rem;
   color: var(--ink-soft);
   max-width: 30rem;
+  margin: 0 0 1rem;
+}
+
+.hero-beta {
+  display: inline-block;
   margin: 0 0 1.75rem;
+  padding: 0.4rem 0.85rem;
+  background: var(--mint);
+  border: 2px solid var(--ink);
+  border-radius: 999px;
+  font-family: var(--mono);
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.02em;
 }
 
 .hero-actions {
@@ -1042,11 +1055,33 @@ button:disabled {
   border-color: var(--ink);
 }
 
+.app-nav a.active[href='/'] { background: var(--mint); }
 .app-nav a.active[href='/matches'] { background: var(--pink); }
 .app-nav a.active[href='/listings'] { background: var(--sky); }
 .app-nav a.active[href='/exchanges'] { background: var(--yellow); }
 .app-nav a.active[href='/my-skills'] { background: var(--lilac); }
+.app-nav a.active[href='/membership'] { background: var(--mint); }
 .app-nav a.active[href='/profile'] { background: var(--peri); }
+
+.plan-badge {
+  font-family: var(--mono);
+  font-size: 0.7rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  padding: 0.28rem 0.65rem;
+  border-radius: 999px;
+  border: 2px solid var(--ink);
+  white-space: nowrap;
+}
+
+.plan-badge.free {
+  background: var(--cream-2);
+}
+
+.plan-badge.member {
+  background: var(--yellow);
+}
 
 .header-actions {
   display: flex;
@@ -1399,9 +1434,124 @@ button:disabled {
 .status-pending { background: #ffe066; }
 .status-countered { background: #ffb37a; }
 .status-accepted { background: #8de8b0; }
+.status-approved { background: #8de8b0; }
 .status-declined { background: #ff8a8a; }
+.status-rejected { background: #ff8a8a; }
 .status-completed { background: #9cc2ff; }
 .status-cancelled { background: #d6d3da; }
+
+.usage-line {
+  margin: -0.75rem 0 1.25rem;
+  font-family: var(--mono);
+  font-size: 0.82rem;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+}
+
+.limit-note {
+  margin: 0 0 1rem;
+  padding: 0.75rem 0.95rem;
+  background: #ffe58a;
+  border: 2px solid var(--ink);
+  border-radius: 14px;
+  font-weight: 600;
+}
+
+.plan-card {
+  background: var(--lilac);
+  border: 2px solid var(--ink);
+  border-radius: var(--radius);
+  padding: 1.4rem 1.5rem 1.2rem;
+  box-shadow: 6px 6px 0 var(--ink);
+}
+
+.plan-card h2 {
+  margin: 0.7rem 0 0.35rem;
+  font-size: 1.7rem;
+  letter-spacing: -0.04em;
+}
+
+.plan-card p {
+  margin: 0;
+  color: var(--ink-soft);
+}
+
+.plan-pill {
+  display: inline-block;
+  font-family: var(--mono);
+  font-size: 0.72rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  padding: 0.28rem 0.7rem;
+  border-radius: 999px;
+  border: 2px solid var(--ink);
+}
+
+.plan-pill.free { background: var(--cream); }
+.plan-pill.member { background: var(--yellow); }
+
+.price-unit {
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: var(--ink-soft);
+}
+
+.pending-note {
+  margin: 0 0 1rem;
+  padding: 0.75rem 0.95rem;
+  background: #ffe58a;
+  border: 2px solid var(--ink);
+  border-radius: 14px;
+  font-weight: 600;
+}
+
+.pay-to {
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+  padding: 1rem 1.1rem;
+  background: var(--sky);
+  border: 2px solid var(--ink);
+  border-radius: 18px;
+}
+
+.pay-to p {
+  margin: 0;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.45rem 0.7rem;
+}
+
+.pay-to-lead {
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  font-size: 1.15rem;
+}
+
+.pay-to span {
+  font-family: var(--mono);
+  font-size: 0.7rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--ink-soft);
+}
+
+.account-number {
+  font-family: var(--mono);
+  letter-spacing: 0.02em;
+}
+
+.pay-instructions {
+  color: var(--ink-soft);
+  font-weight: 600;
+}
+
+.pay-row {
+  align-items: center;
+}
 
 .chat-panel,
 .rating-block {
